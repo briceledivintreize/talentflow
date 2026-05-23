@@ -1,0 +1,22 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Force HTTPS
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block hidden files
+RewriteRule (^|/)\.(?!well-known) - [F]
+
+# Block src/, config/, storage/ direct access
+RewriteRule ^(src|config|storage|routes|vendor)/ - [F,L]
+
+# Route all requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L,QSA]
+
+# Security headers (backup if PHP headers missed)
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"

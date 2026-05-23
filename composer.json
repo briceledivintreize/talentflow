@@ -1,0 +1,20 @@
+{
+  "name": "talentflow/platform",
+  "description": "Plateforme de candidatures intelligente avec quiz adaptatif",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ezyang/htmlpurifier": "^4.17"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "start": "php -S localhost:8000 -t public/"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}
